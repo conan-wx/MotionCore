@@ -5,8 +5,8 @@ cmake-build-*/
 *.tmp
 *.log
 *.csv
-!results/**/*.csv
-!results/**/*.svg
+!试验结果/**/*.csv
+!试验结果/**/*.svg
 .cache/
 *.vsix
 Ubuntu/

@@ -5,7 +5,7 @@
 | [三轴如何走弧：下载 1080p 作品短片](https://raw.githubusercontent.com/conan-wx/MotionCore/main/作品演示/三轴如何走弧.mp4) | 从龙门式概念机构的运动分解，看到直线、圆弧和伺服跟随。 |
 | [三轴插补：下载 1080p 原生仿真录像](https://raw.githubusercontent.com/conan-wx/MotionCore/main/作品演示/三轴插补原生仿真.mp4) | MotionCore 自带的 Qt 上位机显示同一次仿真的 XY 投影、曲线和回放状态。 |
 
-两条视频使用[同一条闭环仿真轨迹](../results/phase4/final_multi.csv)。轨迹依次走直线、XY 圆弧、直线，目标终点是 (40, 20, 0) mm。本次 Z 轴不动。运动约 3.639 秒，随后保持 2 秒；Qt 页面是二维投影，Blender 里的机构是用来解释三个进给轴的概念示意，不是实物设计图。
+两条视频使用[同一条闭环仿真轨迹](../试验结果/多轴插补/final_multi.csv)。轨迹依次走直线、XY 圆弧、直线，目标终点是 (40, 20, 0) mm。本次 Z 轴不动。运动约 3.639 秒，随后保持 2 秒；Qt 页面是二维投影，Blender 里的机构是用来解释三个进给轴的概念示意，不是实物设计图。
 
 ## 从头跑一次
 
@@ -23,7 +23,7 @@ cmake --build build --target motioncore_phase4 -j2
 
 ## 在原生上位机回放
 
-按[构建说明](../docs/BUILD_AND_RUN.md)编译 Qt 上位机。原始 CSV 部分非适用列包含空值标记；回放只取界面所需的 22 列。转接不改数值、不插值，也保留所有 5,640 个时刻。
+按[构建说明](../技术文档/构建与运行.md)编译 Qt 上位机。原始 CSV 部分非适用列包含空值标记；回放只取界面所需的 22 列。转接不改数值、不插值，也保留所有 5,640 个时刻。
 
 ```bash
 python3 作品演示/录制工具/提取回放列.py /tmp/三轴闭环轨迹.csv /tmp/三轴界面回放.csv
@@ -43,10 +43,10 @@ python3 作品演示/录制工具/提取回放列.py /tmp/三轴闭环轨迹.csv
 ```bash
 for shot in 开场 拆解 插补 俯视 收束; do
   blender -b -t 2 -P 作品演示/三轴定位台.py -- --full --shot "$shot" \
-    --csv results/phase4/final_multi.csv --out "/tmp/三轴分镜/$shot"
+    --csv 试验结果/多轴插补/final_multi.csv --out "/tmp/三轴分镜/$shot"
 done
 python3 作品演示/合成作品短片.py --frames /tmp/三轴分镜 \
-  --csv results/phase4/final_multi.csv --output /tmp/三轴如何走弧.mp4
+  --csv 试验结果/多轴插补/final_multi.csv --output /tmp/三轴如何走弧.mp4
 ```
 
 本次改动后的核心回归 19 项、Qt 回归 3 项全部通过。轨迹窗口按横纵相同的毫米比例绘制。

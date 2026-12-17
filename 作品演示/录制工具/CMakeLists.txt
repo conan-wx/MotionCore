@@ -15,11 +15,11 @@ set(GUI_SOURCES "")
 foreach(name mainwindow simulation_worker telemetry_view trajectory_view)
     set(moc_file "${CMAKE_CURRENT_BINARY_DIR}/moc_${name}.cpp")
     add_custom_command(OUTPUT "${moc_file}"
-        COMMAND "${QT_MOC}" "-I${ROOT}/include" "-I${ROOT}/gui" ${QT_CFLAGS}
-                "${ROOT}/gui/${name}.hpp" -o "${moc_file}"
-        DEPENDS "${ROOT}/gui/${name}.hpp" VERBATIM)
-    list(APPEND GUI_SOURCES "${ROOT}/gui/${name}.cpp" "${moc_file}")
+        COMMAND "${QT_MOC}" "-I${ROOT}/程序源码/接口头文件" "-I${ROOT}/程序源码/上位机" ${QT_CFLAGS}
+                "${ROOT}/程序源码/上位机/${name}.hpp" -o "${moc_file}"
+        DEPENDS "${ROOT}/程序源码/上位机/${name}.hpp" VERBATIM)
+    list(APPEND GUI_SOURCES "${ROOT}/程序源码/上位机/${name}.cpp" "${moc_file}")
 endforeach()
 add_executable(motioncore_native_recording 录制原生窗口.cpp ${GUI_SOURCES})
-target_include_directories(motioncore_native_recording PRIVATE "${ROOT}/gui")
+target_include_directories(motioncore_native_recording PRIVATE "${ROOT}/程序源码/上位机")
 target_link_libraries(motioncore_native_recording PRIVATE motioncore PkgConfig::QT)
