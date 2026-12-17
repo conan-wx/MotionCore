@@ -94,7 +94,7 @@ Vector3 parse_vector(const std::string& text, const std::string& name) {
 }
 
 void print_help() {
-    std::cout << "MotionCore Phase 4\n"
+    std::cout << "三轴协调插补：命令行用法\n"
               << "  --geometry line|arc|multi-demo\n"
               << "  --profile trapezoid|scurve\n"
               << "  --mode planner|closed-loop\n"
@@ -512,7 +512,7 @@ int main(int argc, char** argv) {
     try {
         return run(parse_options(argc, argv));
     } catch (const std::exception& error) {
-        std::cerr << "MotionCore Phase 4 error: " << error.what() << '\n';
+        std::cerr << "三轴插补错误：" << error.what() << '\n';
         return 1;
     }
 }

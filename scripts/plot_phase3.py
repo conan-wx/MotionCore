@@ -219,9 +219,9 @@ def generate_plots(trapezoid: Path, scurve: Path, closed_loop: Path, output_dir:
     output = output_dir / "scurve_jerk.svg"
     render_chart(
         output,
-        "S 曲线 Jerk",
+        "S 曲线加加速度",
         "时间 (s)",
-        "参考 Jerk (mm/s³)",
+        "参考加加速度 (mm/s³)",
         [("S 曲线规划", "#16a34a", _points(scurve_rows, "time_s", "reference_jerk_mm_s3"))],
     )
     generated.append(output)
@@ -260,7 +260,7 @@ def _default_input(output_dir: Path, names: Sequence[str]) -> Path | None:
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="生成 MotionCore Phase 3 轨迹规划 SVG 图")
+    parser = argparse.ArgumentParser(description="绘制单轴轨迹规划与跟随误差")
     parser.add_argument("--trapezoid", type=Path, help="梯形规划 CSV")
     parser.add_argument("--scurve", type=Path, help="S 曲线规划 CSV")
     parser.add_argument("--closed-loop", type=Path, dest="closed_loop", help="闭环仿真 CSV")

@@ -13,7 +13,7 @@ Windows 主机中的 WSL Ubuntu，GNU C++ 13.3、CMake 3.28、CTest、Qt 6.4.2�
 
 CTest 既保留 Phase 1–4 回归，也覆盖 Phase 4.1 CSV/曲率约束修复、Phase 5 状态机/队列/回零/限位/停止/故障、Fault 自由滑行和连续队列回归；Qt 测试覆盖窗口 smoke、快照/CSV、暂停 Stop/EmergencyStop、急停惯性、line→arc→line、完整 CSV 及离线回放。
 
-终端摘要和场景输出位于 MotionCore_Test_Results/。
+终端摘要和场景输出位于 试验结果/。
 
 ## 理论与实测结果
 

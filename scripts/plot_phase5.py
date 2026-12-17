@@ -49,14 +49,14 @@ def main():
     t='time_s'; colors=['#1769aa','#d1495b','#2a9d8f']
     position_curves=[]
     for axis, color in zip('xyz', colors):
-        position_curves.append((f'{axis} ref', series(rows,t,f'{axis}_ref_mm'), color))
-        position_curves.append((f'{axis} actual', series(rows,t,f'{axis}_actual_mm'), '#555555'))
-    svg(out/'xyz_position.svg','XYZ positions',position_curves, 'time (s)','position (mm)')
-    svg(out/'xyz_velocity.svg','XYZ velocities',[("vx",series(rows,t,'vx_actual_mm_s'),colors[0]),("vy",series(rows,t,'vy_actual_mm_s'),colors[1]),("vz",series(rows,t,'vz_actual_mm_s'),colors[2])], 'time (s)','velocity (mm/s)')
-    svg(out/'tracking_error.svg','Following error',[("error",series(rows,t,'following_error_mm'),colors[1])], 'time (s)','error (mm)')
-    svg(out/'drive_force.svg','Drive force X/Y/Z',[("Fx",series(rows,t,'drive_force_x_n'),colors[0]),("Fy",series(rows,t,'drive_force_y_n'),colors[1]),("Fz",series(rows,t,'drive_force_z_n'),colors[2])], 'time (s)','force (N)')
+        position_curves.append((f'{axis.upper()} 轴参考', series(rows,t,f'{axis}_ref_mm'), color))
+        position_curves.append((f'{axis.upper()} 轴实际', series(rows,t,f'{axis}_actual_mm'), '#555555'))
+    svg(out/'xyz_position.svg','三轴位置',position_curves, '时间 (s)','位置 (mm)')
+    svg(out/'xyz_velocity.svg','三轴速度',[("vx",series(rows,t,'vx_actual_mm_s'),colors[0]),("vy",series(rows,t,'vy_actual_mm_s'),colors[1]),("vz",series(rows,t,'vz_actual_mm_s'),colors[2])], '时间 (s)','速度 (mm/s)')
+    svg(out/'tracking_error.svg','位置跟随误差',[("误差",series(rows,t,'following_error_mm'),colors[1])], '时间 (s)','误差 (mm)')
+    svg(out/'drive_force.svg','三轴驱动力',[("Fx",series(rows,t,'drive_force_x_n'),colors[0]),("Fy",series(rows,t,'drive_force_y_n'),colors[1]),("Fz",series(rows,t,'drive_force_z_n'),colors[2])], '时间 (s)','力 (N)')
     # SVG 的二维轨迹图用时间作为横轴的同一套缩放；它同时保留规划和实际 XY 点，
     # 便于初学者检查几何跟踪，而不引入绘图库依赖。
-    svg(out/'trajectory_xy.svg','XY reference and actual',[("x ref",series(rows,t,'x_ref_mm'),colors[0]),("x actual",series(rows,t,'x_actual_mm'),'#555555'),("y ref",series(rows,t,'y_ref_mm'),colors[1]),("y actual",series(rows,t,'y_actual_mm'),'#777777')], 'time (s)','coordinate (mm)')
+    svg(out/'trajectory_xy.svg','水平面两轴位置随时间的变化',[("X 轴参考",series(rows,t,'x_ref_mm'),colors[0]),("X 轴实际",series(rows,t,'x_actual_mm'),'#555555'),("Y 轴参考",series(rows,t,'y_ref_mm'),colors[1]),("Y 轴实际",series(rows,t,'y_actual_mm'),'#777777')], '时间 (s)','坐标 (mm)')
     print(f'generated SVG plots in {out}')
 if __name__=='__main__': main()

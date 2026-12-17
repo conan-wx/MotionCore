@@ -1,4 +1,4 @@
-name: MotionCore CI
+name: 三轴运动控制持续集成
 
 on:
   push:
@@ -10,26 +10,26 @@ permissions:
 
 jobs:
   core:
-    name: Ubuntu core (${{ matrix.build_type }})
+    name: 核心库测试（${{ matrix.build_type }}）
     runs-on: ubuntu-22.04
     strategy:
       fail-fast: false
       matrix:
         build_type: [Debug, Release]
     steps:
-      - name: Checkout
+      - name: 检出代码
         uses: actions/checkout@v4
-      - name: Install build dependencies
+      - name: 安装构建工具
         run: |
           sudo apt-get update
           sudo apt-get install -y cmake ninja-build g++ python3
-      - name: Configure
+      - name: 配置核心库
         run: cmake -S . -B build-ci-core -G Ninja -DCMAKE_BUILD_TYPE=${{ matrix.build_type }} -DMOTIONCORE_BUILD_GUI=OFF
-      - name: Build
+      - name: 编译核心库
         run: cmake --build build-ci-core --parallel 2
-      - name: Test
+      - name: 运行核心测试
         run: ctest --test-dir build-ci-core --output-on-failure --parallel 2
-      - name: Upload CTest log
+      - name: 保存核心测试日志
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -38,25 +38,25 @@ jobs:
           if-no-files-found: ignore
 
   gui:
-    name: Ubuntu Qt GUI (offscreen)
+    name: 图形界面离屏测试
     runs-on: ubuntu-22.04
     steps:
-      - name: Checkout
+      - name: 检出代码
         uses: actions/checkout@v4
-      - name: Install Qt and build dependencies
+      - name: 安装图形界面及构建工具
         run: |
           sudo apt-get update
           # Qt6Gui requires OpenGL development headers even for the offscreen test.
           sudo apt-get install -y cmake ninja-build g++ python3 qt6-base-dev libgl1-mesa-dev libglu1-mesa-dev
-      - name: Configure GUI
+      - name: 配置图形界面
         run: cmake -S . -B build-ci-gui -G Ninja -DCMAKE_BUILD_TYPE=Debug -DMOTIONCORE_BUILD_GUI=ON
-      - name: Build GUI
+      - name: 编译图形界面
         run: cmake --build build-ci-gui --parallel 2
-      - name: Test GUI and core
+      - name: 运行界面与核心测试
         env:
           QT_QPA_PLATFORM: offscreen
         run: ctest --test-dir build-ci-gui --output-on-failure --parallel 2
-      - name: Upload GUI CTest log
+      - name: 保存界面测试日志
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -65,26 +65,26 @@ jobs:
           if-no-files-found: ignore
 
   sanitizer:
-    name: Ubuntu ASan/UBSan
+    name: 内存及未定义行为检查
     runs-on: ubuntu-22.04
     steps:
-      - name: Checkout
+      - name: 检出代码
         uses: actions/checkout@v4
-      - name: Install build dependencies
+      - name: 安装构建工具
         run: |
           sudo apt-get update
           sudo apt-get install -y cmake ninja-build g++ python3
-      - name: Configure sanitizers
+      - name: 配置内存检查
         run: >-
           cmake -S . -B build-ci-asan -G Ninja -DCMAKE_BUILD_TYPE=Debug
           -DMOTIONCORE_BUILD_GUI=OFF
           -DCMAKE_CXX_FLAGS='-fsanitize=address,undefined -fno-omit-frame-pointer'
           -DCMAKE_EXE_LINKER_FLAGS='-fsanitize=address,undefined'
-      - name: Build sanitizers
+      - name: 编译检查版本
         run: cmake --build build-ci-asan --parallel 2
-      - name: Test sanitizers
+      - name: 运行内存及未定义行为检查
         run: ctest --test-dir build-ci-asan --output-on-failure --parallel 2
-      - name: Upload sanitizer CTest log
+      - name: 保存检查日志
         if: always()
         uses: actions/upload-artifact@v4
         with:

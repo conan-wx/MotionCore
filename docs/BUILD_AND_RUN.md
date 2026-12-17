@@ -1,6 +1,6 @@
 # 从零构建和运行
 
-## Windows + WSL2
+## 在 Windows 的 Linux 子系统中构建
 
 安装 WSL2 Ubuntu、VS Code 和 Remote Development/WSL 扩展。进入 Ubuntu 后安装基础工具：
 
@@ -11,7 +11,7 @@ sudo apt install -y build-essential cmake ninja-build git python3 qt6-base-dev l
 
 Qt 不是核心库的必需依赖；不安装 Qt 时保持 GUI 关闭即可。
 
-## 核心 Debug/Release
+## 核心库的调试版与发布版
 
 ```bash
 cd /path/to/MotionCore
@@ -26,7 +26,7 @@ ctest --test-dir build-release --output-on-failure
 
 也可以使用 `cmake --preset core-debug`、`cmake --build --preset core-debug` 和 `ctest --preset core-debug`。
 
-## Qt GUI
+## 图形界面（Qt）
 
 ```bash
 cmake -S . -B build-gui -G Ninja -DCMAKE_BUILD_TYPE=Debug -DMOTIONCORE_BUILD_GUI=ON
@@ -37,7 +37,7 @@ QT_QPA_PLATFORM=offscreen ./build-gui/motioncore_gui
 
 在 Windows/WSLg 或 Ubuntu 桌面环境中，确认 `DISPLAY`/Wayland 配置后可移除 `QT_QPA_PLATFORM=offscreen`。offscreen 只验证 Qt 对象、信号槽和核心连接，不能替代人工操作验收。
 
-## Sanitizer
+## 内存及未定义行为检查
 
 ```bash
 cmake -S . -B build-asan -G Ninja -DCMAKE_BUILD_TYPE=Debug \
@@ -47,7 +47,7 @@ cmake --build build-asan --parallel 2
 ctest --test-dir build-asan --output-on-failure
 ```
 
-## Python 图表
+## 用 Python 绘制图表
 
 Python 脚本只读取程序生成的 CSV：
 

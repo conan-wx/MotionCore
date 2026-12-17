@@ -2,7 +2,7 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Debug MotionCore Phase 1",
+      "name": "调试单轴运动仿真",
       "type": "cppdbg",
       "request": "launch",
       "program": "${workspaceFolder}/build/motioncore_phase1",
@@ -13,10 +13,10 @@
       "externalConsole": false,
       "MIMode": "gdb",
       "miDebuggerPath": "/usr/bin/gdb",
-      "preLaunchTask": "CMake: build",
+      "preLaunchTask": "编译工程",
       "setupCommands": [
         {
-          "description": "启用 GDB C++ pretty printing",
+          "description": "按类型格式化显示 C++ 变量",
           "text": "-enable-pretty-printing",
           "ignoreFailures": true
         }

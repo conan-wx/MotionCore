@@ -1,4 +1,4 @@
-# Phase 6：Qt 工业运动控制上位机
+# 第六阶段：工业运动控制上位机（Qt）
 
 ## 目标与边界
 
@@ -56,6 +56,6 @@ ctest --test-dir build_phase6 --output-on-failure
 当前轨迹窗口绘制的是 XY 平面投影，Z 轴和三轴状态在数值快照与遥测中显示，尚未
 引入 3D 渲染依赖。圆弧按钮提供固定的正象限演示输入；任意圆弧仍可由 Phase 4/5
 命令行接口验证。CSV 导出来自完整的流式 worker 历史而不是 20000 点显示缓存，独立
-CSV 可通过 GUI 的 Load CSV Replay 按钮加载；worker 校验字段、有限数值和严格递增 time_s，回放只读快照，不调用 MotionController。Qt smoke/data/regression 测试在 `QT_QPA_PLATFORM=offscreen`
+CSV 可通过 界面的「加载回放」按钮加载；worker 校验字段、有限数值和严格递增 time_s，回放只读快照，不调用 MotionController。Qt smoke/data/regression 测试在 `QT_QPA_PLATFORM=offscreen`
 下运行。
 

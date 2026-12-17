@@ -2,7 +2,7 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "CMake: configure",
+      "label": "配置工程",
       "type": "shell",
       "command": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug",
       "problemMatcher": [],
@@ -11,20 +11,20 @@
       }
     },
     {
-      "label": "CMake: build",
+      "label": "编译工程",
       "type": "shell",
       "command": "cmake --build build -j",
-      "dependsOn": "CMake: configure",
+      "dependsOn": "配置工程",
       "problemMatcher": ["$gcc"],
       "options": {
         "cwd": "${workspaceFolder}"
       }
     },
     {
-      "label": "CTest: run",
+      "label": "运行测试",
       "type": "shell",
       "command": "ctest --test-dir build --output-on-failure",
-      "dependsOn": "CMake: build",
+      "dependsOn": "编译工程",
       "problemMatcher": [],
       "options": {
         "cwd": "${workspaceFolder}"

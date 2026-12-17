@@ -16,7 +16,7 @@
 - 无 Qt 核心保持 19 个测试入口，Qt 构建扩展至 22 个测试；实际结果记录在验收文档。
 - 修复急停取消命令重启、动态软限位和 Jerk CSV 单位问题，并保留回归测试。
 
-## English version
+## 英文说明
 
 Designed and implemented MotionCore, a C++17/CMake digital-twin platform for XYZ industrial motion control. The system models mass–viscous damping–load dynamics, cascaded position/velocity control, trapezoidal and jerk-limited S-curve profiles, coordinated line and XY arc interpolation, homing, software limits, controlled stop, emergency-stop simulation and latched faults. A Qt 6 worker-thread GUI visualizes reference/actual trajectories, telemetry and events. Numerical behavior is verified with CTest and sanitizer builds; the project is a software simulation and has no real drive, hard-real-time or safety certification.
 

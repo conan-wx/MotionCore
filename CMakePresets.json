@@ -8,7 +8,7 @@
   "configurePresets": [
     {
       "name": "core-debug",
-      "displayName": "Core Debug (no Qt)",
+      "displayName": "核心库调试版（不含图形界面）",
       "generator": "Unix Makefiles",
       "binaryDir": "${sourceDir}/build-presets/core-debug-make",
       "cacheVariables": {
@@ -18,7 +18,7 @@
     },
     {
       "name": "core-release",
-      "displayName": "Core Release (no Qt)",
+      "displayName": "核心库发布版（不含图形界面）",
       "generator": "Unix Makefiles",
       "binaryDir": "${sourceDir}/build-presets/core-release-make",
       "cacheVariables": {
@@ -28,7 +28,7 @@
     },
     {
       "name": "gui-debug",
-      "displayName": "Qt GUI Debug",
+      "displayName": "图形界面调试版",
       "generator": "Unix Makefiles",
       "binaryDir": "${sourceDir}/build-presets/gui-debug-make",
       "cacheVariables": {
@@ -38,7 +38,7 @@
     },
     {
       "name": "asan-debug",
-      "displayName": "Address/Undefined Sanitizers",
+      "displayName": "内存及未定义行为检查",
       "generator": "Unix Makefiles",
       "binaryDir": "${sourceDir}/build-presets/asan-debug-make",
       "cacheVariables": {

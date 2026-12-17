@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MotionCore Phase 4 结果可视化（仅使用 Python 标准库）。
+"""三轴运动图表（仅使用 Python 标准库）。
 
 脚本读取 Phase 4 的 CSV，生成可重复打开的 SVG 图，不需要 matplotlib。CSV 的
 最小规划列为 ``time_s,x_ref_mm,y_ref_mm,z_ref_mm``；闭环列使用对应的
@@ -187,7 +187,7 @@ def render_3d(output: Path, title: str, datasets: Sequence[tuple[str, str, Seque
 
 
 def _xyz(rows: Sequence[dict[str, float]], actual: bool = False) -> list[tuple[float, float, float]]:
-    suffix = "actual" if actual else "ref"
+    suffix = "实际值" if actual else "ref"
     aliases = [
         (_key(rows[0], f"x_{suffix}_mm", f"{suffix}_x_mm"),
          _key(rows[0], f"y_{suffix}_mm", f"{suffix}_y_mm"),
@@ -251,11 +251,11 @@ def generate_plots(inputs: Sequence[Path], output_dir: Path) -> list[Path]:
 
     # Jerk 由三个参考分量显式组成；这里绘制其 CSV 中记录的模长。
     jerk = [
-        ("参考 Jerk 模长", "#7c3aed",
+        ("参考加加速度模长", "#7c3aed",
          points(primary, "time_s", ("jerk_ref_magnitude_mm_s3",))),
     ]
     output = output_dir / "reference_jerk.svg"
-    render_chart(output, "参考轨迹 Jerk 模长", "时间 (s)", "Jerk (mm/s³)", jerk)
+    render_chart(output, "参考轨迹加加速度模长", "时间 (s)", "加加速度 (mm/s³)", jerk)
     if output.is_file(): generated.append(output)
 
     sync = []
@@ -269,7 +269,7 @@ def generate_plots(inputs: Sequence[Path], output_dir: Path) -> list[Path]:
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="生成 MotionCore Phase 4 XYZ 轨迹 SVG 图")
+    parser = argparse.ArgumentParser(description="绘制三轴运动轨迹与误差")
     parser.add_argument("--csv", action="append", type=Path, help="Phase 4 CSV，可重复指定")
     parser.add_argument("--line", type=Path, help="直线插补 CSV（兼容 --csv）")
     parser.add_argument("--arc", type=Path, help="圆弧插补 CSV（兼容 --csv）")

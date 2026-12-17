@@ -76,8 +76,8 @@ def make_svg(rows, output: Path, title: str):
         if key_b:
             chunks.append(polyline(points(key_b), color_b, width, height, px0 + 45, py0 + 35,
                                    panel_width - 60, panel_height - 60, x[0], x[-1], lo, hi))
-            chunks.append(f'<text x="{px0+panel_width-125}" y="{py0+20}" fill="{color_a}" font-size="11">target</text>')
-            chunks.append(f'<text x="{px0+panel_width-65}" y="{py0+20}" fill="{color_b}" font-size="11">actual</text>')
+            chunks.append(f'<text x="{px0+panel_width-125}" y="{py0+20}" fill="{color_a}" font-size="11">目标值</text>')
+            chunks.append(f'<text x="{px0+panel_width-65}" y="{py0+20}" fill="{color_b}" font-size="11">实际值</text>')
     chunks.append("</svg>")
     output.write_text("\n".join(chunks), encoding="utf-8")
 
@@ -89,7 +89,15 @@ def main():
     source = Path(sys.argv[1])
     output = Path(sys.argv[2]) if len(sys.argv) == 3 else source.with_suffix(".svg")
     rows = read_csv(source)
-    make_svg(rows, output, source.stem)
+    scenario_titles = {
+        "comparison_pi": "比例积分控制响应",
+        "nominal": "额定工况：单轴跟踪",
+        "disturbance": "外力扰动下的单轴响应",
+        "feedforward_on": "启用前馈后的响应",
+        "comparison_p": "比例控制响应",
+        "feedforward_off": "关闭前馈后的响应",
+    }
+    make_svg(rows, output, scenario_titles.get(source.stem, "单轴运动响应"))
     print(f"已生成: {output}")
     return 0
 
